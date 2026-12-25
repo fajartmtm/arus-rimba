@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arus Rimba — Open World Kepulauan Sungai</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="gl"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="quest-panel">
+      <div id="quest-title">🌊 Arus Rimba</div>
+      <div id="quest-name">—</div>
+      <div id="quest-desc">—</div>
+      <div id="quest-progress"></div>
+    </div>
+
+    <div id="compass"><div id="compass-strip"></div><div id="compass-needle">▼</div></div>
+
+    <div id="status">
+      <div class="bar-wrap"><span>❤️</span><div class="bar"><div id="hp-fill"></div></div></div>
+      <div class="bar-wrap"><span>⚡</span><div class="bar"><div id="st-fill"></div></div></div>
+      <div id="lantern-count">🏮 0 / 12</div>
+      <div id="clock">☀️ Pagi</div>
+    </div>
+
+    <canvas id="minimap" width="190" height="190"></canvas>
+    <div id="minimap-label">Peta Arus Rimba</div>
+
+    <div id="prompt" class="hidden"></div>
+    <div id="toast" class="hidden"></div>
+    <div id="dialogue" class="hidden">
+      <div id="dialogue-name"></div>
+      <div id="dialogue-text"></div>
+      <div id="dialogue-hint">Tekan E / klik untuk lanjut</div>
+    </div>
+
+    <div id="controls-hint">WASD jalan · Mouse seret = kamera · Shift lari · Spasi lompat · E interaksi / naik perahu · F ayun dayung · M peta besar · H bantuan</div>
+  </div>
+
+  <!-- Big map -->
+  <div id="bigmap" class="hidden">
+    <h2>🗺️ Peta Kepulauan Arus Rimba</h2>
+    <canvas id="bigmap-canvas" width="560" height="560"></canvas>
+    <div id="bigmap-legend"></div>
+    <p>Tekan M atau Esc untuk menutup</p>
+  </div>
+
+  <!-- Title -->
+  <div id="title">
+    <div id="title-card">
+      <div id="title-sub">OPEN WORLD · KEPULAUAN SUNGAI NUSANTARA</div>
+      <h1>🌊 Arus Rimba 🏮</h1>
+      <p class="tagline">Jelajahi pasar terapung, hutan bakau, mercusuar tua, desa panggung,
+      dan gunung berapi. Kumpulkan lentera, bantu warga, dan nyalakan kembali Festival Arus.</p>
+      <button id="start-btn">▶ Mulai Petualangan</button>
+      <div id="title-controls">
+        <span><b>WASD</b> bergerak</span><span><b>Mouse</b> kamera</span><span><b>E</b> bicara / naik perahu</span>
+        <span><b>F</b> ayun dayung</span><span><b>Shift</b> lari</span><span><b>M</b> peta</span>
+      </div>
+      <div id="title-landmarks">🏮 Pasar Terapung · 🗼 Mercusuar · 🌿 Hutan Bakau · 🏠 Desa Panggung · 🌋 Gunung Api</div>
+    </div>
+  </div>
+
+  <!-- Win -->
+  <div id="win" class="hidden">
+    <div id="win-card">
+      <h1>🎆 Festival Arus Menyala!</h1>
+      <p id="win-text"></p>
+      <button id="win-continue">Lanjut Menjelajah</button>
+    </div>
+  </div>
+
+  <div id="vignette"></div>
+  <div id="damage-flash"></div>
+</div>
+<script src="vendor/three.min.js"></script>
+<script src="src/config.js"></script>
+<script src="src/world.js"></script>
+<script src="src/actors.js"></script>
+<script src="src/quests.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
